@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<title>うちのねこ日和 第32版</title>
+<title>うちのねこ日和 第36版</title>
 <meta name="claude:search" content="猫をお店で選んで購入し、名前をつけて育てるスマホ向けの育成ゲーム。ごはん、なめるおやつ、なでる、ブラシ、爪切り、芸の練習、ねこじゃらし、ボール投げで世話をすると、子猫からおとなへ育ち、育て方で性格が変わる。家具や首輪を買ったり、魚キャッチのミニゲームでコインをかせげる。瓦屋根の家や庭木まで作り込んだ新宮の街を散歩でき、木の床や畳の部屋に毛なみまで立体の3Dの猫が暮らす、たまごっち風のペット育成シミュレーション。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ねこ日和32">
+<meta name="apple-mobile-web-app-title" content="ねこ日和36">
 <meta name="theme-color" content="#12555a">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -121,6 +121,8 @@ nav svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:2.2;stro
 <script src="fine3d.js"></script>
 <script src="oji.js"></script>
 <script src="gen.js"></script>
+<script src="mei.js"></script>
+<script src="sv.js"></script>
 <script src="cat3d.js"></script>
 <script src="room3d.js"></script>
 <script src="flat2d.js"></script><script src="town3d.js"></script>
@@ -281,7 +283,7 @@ const SHP=['fur','fur3','fold','cu','hl','L','T','er','cr','hw','hz','bw','sz'];
 return{BGP,CORE9,SHP}})();
 const BR=c=>c.g||BREEDS[c.b]||BREEDS.mike;
 const NAMES=['ミケ','クロ','ソラ','モモ','きなこ','あずき','ココ','レオ','ルナ','むぎ','だいふく','ゆず','ノア','しらたま','トラ','ひなた','こむぎ','きなり','あんこ','もなか','おはぎ','だんご','よもぎ','くるみ','ちくわ','はんぺん','つくね','おでん','わさび','ごま','おもち','まめ','ささみ','しじみ','あさり','こはく','すみれ','つばき','さくら','かえで','なずな','すず','はる','なつ','あき','ふゆ','そら豆','ぽんず','みかん','りんご','いちご','メロン','マロン','チョコ','プリン','バニラ','ラテ','モカ','ココア','ミント','シナモン','ジンジャー','ペッパー','チャイ','クッキー','ビスコ','ムース','シフォン','ティナ','ルル','ミミ','リリ','ナナ','ララ','ノノ','ピピ','テト','ニコ','マル','チビ','ブチ','シマ','タマ','ハナ','フク','コテツ','ムサシ','コジロウ','ハヤテ','カムイ','ギン','キン','サスケ','ボス','ジジ','ロロ','ラム','マオ','シャオ','リン','ラン','メイ','ユキ','ツキ','ホシ','コメット','ルーク','オリバー','アリス','エマ','ベル','ジル','ロイ','テオ','ガク','イチ','ニイ','サン'];
-const VER='第32版',VERD='2026年12月29日';
+const VER='第36版',VERD='2026年12月29日';
 /* ごはん。t=お皿の上の形、s=おやつ（1日2回まで） */
 const FOOD={kari:{n:'カリカリ',p:30,d:'毎日のごはん。おなか +40',h:40,c:'#a8622f',t:'kb'},
  milk:{n:'ねこ用ミルク',p:50,d:'おなか +25、げんき +15',h:25,m:4,en:15,c:'#fffdf4',t:'sp'},
@@ -1314,7 +1316,7 @@ function goHome(){for(const f of TW.FW.L)TW.FW.g.remove(f.m);TW.FW.L=[];kitOff()
 let tT='map',tA='tazu';
 const R1=(p,i)=>{const n=stN(),o=opn(i),d=S.tw.st[p.k];return'<button class="row" data-s="'+i+'" '+(o?'':'disabled')+'><i class="sm '+(d?'on':'')+'">'+(d?'済':p.ex?'よ':i+1)+'</i><span>'+p.n+'<small>'+(d?p.q:o?p.q:i>n?'前の場所のスタンプで行けます':'なつき度'+NEED[i]+'の猫がいると行けます')+'</small></span><span class="pr" style="flex:none">'+(d?'また行く':o?'行く':'まだ')+'</span></button>'};
 function techo(){fixHV();const n=stN(),D=TW.DATA[tA],w=1000,k=w/D.w;const tb=[['map','地図'],['vil','別荘'],['cat','町のねこ']];let h='<div class="chips">'+tb.map(([q,m])=>'<button data-t="'+q+'" class="'+(q==tT?'on':'')+'">'+m+'</button>').join('')+'</div>';
- if(tT=='map'){h+='<div class="chips" style="margin-top:0">'+Object.keys(AN).map(q=>'<button data-a="'+q+'" class="'+(q==tA?'on':'')+'" style="font-size:14px;padding:4px 12px;min-height:38px">'+AN[q]+'</button>').join('')+'</div><div class="mp" style="aspect-ratio:'+D.w+'/'+D.h+'"><canvas id="mpc"></canvas>'+TW.GATE.map(q=>q[0]==tA?'<button data-a="'+q[3]+'" class="pin vv gt'+(q[2]>D.h*.7?' up':'')+'" style="left:'+q[1]/D.w*100+'%;top:'+q[2]/D.h*100+'%"><i></i><span>'+AN[q[3]]+'へ</span></button>':'').join('')+SPOT.map((p,i)=>p.a==tA?'<button data-s="'+i+'" class="pin '+(S.tw.st[p.k]?'dn':opn(i)?'':'lk')+(i%2?' up':'')+'" style="left:'+p.x/D.w*100+'%;top:'+p.y/D.h*100+'%"><i></i><span>'+p.n+'</span></button>':'').join('')+HV().map(v=>v.a==tA?'<button data-o="'+v.k+'" class="pin vv hm" style="left:'+v.x/D.w*100+'%;top:'+v.y/D.h*100+'%"><i></i></button>':'').join('')+VILLA.map(v=>v.a==tA?'<button data-v="'+v.k+'" class="pin vv" style="left:'+v.x/D.w*100+'%;top:'+v.y/D.h*100+'%"><i></i></button>':'').join('')+'</div><small>道・川・線路：© OpenStreetMap contributors。建物の位置と形：地理院タイル（標準地図・全国最新写真・標高、国土地理院）を加工して作成。</small><p style="margin:10px 0 0"><small>地図を押すと大きくなり、好きな家を買えます。</small></p><button class="go wide" id="zo">家をえらんで買う</button>'+(mode=='room'?'<button class="sub wide" id="fr">'+(S.house=='home'?'王子町を自由に散歩する':'わが家の前を自由に散歩する')+'</button>':'')+(TW.FAC.some(f=>f.a==tA)?'<p style="margin:14px 0 6px"><b>'+AN[tA]+'の学校と施設</b>　押すと、近くの道から歩きます。</p><div class="chips fc">'+TW.FAC.map((f,i)=>f.a==tA?'<button data-f="'+i+'" class="'+(f.z?'on':'')+'">'+f.n+'</button>':'').join('')+'</div>':'')+'<p style="margin:10px 0 6px"><b>足あとスタンプ '+n+' / 10</b>　10こそろうと花火が見られます。</p>'+(S.tw.fin?'<button class="go wide" id="fw" style="margin:0 0 10px">花火をもう一度見る</button>':n==10?'<button class="go wide" id="fw" style="margin:0 0 10px">みんなで花火を見に行く</button>':'')+SPOT.map((p,i)=>p.ex?'':R1(p,i)).join('')+'<p style="margin:14px 0 6px"><b>よりみちスタンプ '+exN()+' / '+EXA+'</b>　いつでも行けます。</p>'+SPOT.map((p,i)=>p.ex?R1(p,i):'').join('')}
+ if(tT=='map'){h+='<div class="chips" style="margin-top:0">'+Object.keys(AN).map(q=>'<button data-a="'+q+'" class="'+(q==tA?'on':'')+'" style="font-size:14px;padding:4px 12px;min-height:38px">'+AN[q]+'</button>').join('')+'</div><div class="mp" style="aspect-ratio:'+D.w+'/'+D.h+'"><canvas id="mpc"></canvas>'+TW.GATE.map(q=>q[0]==tA?'<button data-a="'+q[3]+'" class="pin vv gt'+(q[2]>D.h*.7?' up':'')+'" style="left:'+q[1]/D.w*100+'%;top:'+q[2]/D.h*100+'%"><i></i><span>'+AN[q[3]]+'へ</span></button>':'').join('')+SPOT.map((p,i)=>p.a==tA?'<button data-s="'+i+'" class="pin '+(S.tw.st[p.k]?'dn':opn(i)?'':'lk')+(i%2?' up':'')+'" style="left:'+p.x/D.w*100+'%;top:'+p.y/D.h*100+'%"><i></i><span>'+p.n+'</span></button>':'').join('')+HV().map(v=>v.a==tA?'<button data-o="'+v.k+'" class="pin vv hm" style="left:'+v.x/D.w*100+'%;top:'+v.y/D.h*100+'%"><i></i></button>':'').join('')+VILLA.map(v=>v.a==tA?'<button data-v="'+v.k+'" class="pin vv" style="left:'+v.x/D.w*100+'%;top:'+v.y/D.h*100+'%"><i></i></button>':'').join('')+'</div><small>道・川・線路：© OpenStreetMap contributors。建物の位置と形：地理院タイル（標準地図・全国最新写真・標高・道路中心線、国土地理院）を加工して作成。</small><p style="margin:10px 0 0"><small>地図を押すと大きくなり、好きな家を買えます。</small></p><button class="go wide" id="zo">家をえらんで買う</button>'+(mode=='room'?'<button class="sub wide" id="fr">'+(S.house=='home'?'王子町を自由に散歩する':'わが家の前を自由に散歩する')+'</button>':'')+(TW.FAC.some(f=>f.a==tA)?'<p style="margin:14px 0 6px"><b>'+AN[tA]+'の学校と施設</b>　押すと、近くの道から歩きます。</p><div class="chips fc">'+TW.FAC.map((f,i)=>f.a==tA?'<button data-f="'+i+'" class="'+(f.z?'on':'')+'">'+f.n+'</button>':'').join('')+'</div>':'')+'<p style="margin:10px 0 6px"><b>足あとスタンプ '+n+' / 10</b>　10こそろうと花火が見られます。</p>'+(S.tw.fin?'<button class="go wide" id="fw" style="margin:0 0 10px">花火をもう一度見る</button>':n==10?'<button class="go wide" id="fw" style="margin:0 0 10px">みんなで花火を見に行く</button>':'')+SPOT.map((p,i)=>p.ex?'':R1(p,i)).join('')+'<p style="margin:14px 0 6px"><b>よりみちスタンプ '+exN()+' / '+EXA+'</b>　いつでも行けます。</p>'+SPOT.map((p,i)=>p.ex?R1(p,i):'').join('')}
  else if(tT=='vil'){h+='<p>所持金 <b>'+S.coins.toLocaleString()+'コイン</b>　1軒買うごとに、飼える猫が'+MAXCAT+'ひき増えます。家具と壁紙は、家ごとにそろえます。</p><button class="row" data-h="home" '+(S.house=='home'?'disabled':'')+'><span>'+esc(homeN('home'))+'<small>はじめから住んでいる家</small></span><span class="pr" style="flex:none">'+(S.house=='home'?'住んでいる':'ここで暮らす')+'</span></button>'+HV().map(v=>'<button class="row" data-h="'+v.k+'" '+(S.house==v.k?'disabled':'')+'><span>'+esc(homeN(v.k))+'<small>通算'+v.t+'日目に買ったわが家</small></span><span class="pr" style="flex:none">'+(S.house==v.k?'住んでいる':'ここで暮らす')+'</span></button>').join('')+'<button class="go wide" id="zo">地図の家をえらんで買う</button>'+VILLA.map(v=>'<button class="row" data-h="'+v.k+'" '+(S.house==v.k?'disabled':'')+'><span>'+esc(homeN(v.k))+'<small>'+AN[v.a]+'。'+v.d+'</small></span><span class="pr '+(!vowned(v.k)&&S.coins<v.p?'no':'')+'" style="flex:none">'+(S.house==v.k?'住んでいる':vowned(v.k)?'ここで暮らす':v.p.toLocaleString()+'コイン')+'</span></button>').join('')}
  else h+='<p>おさんぽ中に近づくと友だちになれます。<b>'+S.tw.hn.length+' / '+HN.length+'</b></p><div class="alb">'+HN.map((q,i)=>'<div style="text-align:center"><canvas data-hn="'+i+'" style="width:100%;height:92px;display:block;background:'+(S.tw.hn.includes(i)?'var(--wall)':'#d9d2c2')+';border-radius:12px"></canvas><b style="font-size:14px">'+(S.tw.hn.includes(i)?q[0]:'？？？')+'</b><small style="display:block;font-size:12px">'+AN[q[2]]+'</small></div>').join('')+'</div><p style="margin:16px 0 8px"><b>野良猫　'+SRY.filter((q,i)=>NR(i).n).length+' / '+SRY.length+'</b><br><small>あいさつやおやつで仲良くなれます。けんかになることもあります。親友になると、うちにむかえられます。</small></p><div class="alb">'+SRY.map((q,i)=>{const n=NR(i);return'<div style="text-align:center"><canvas data-sr="'+i+'" style="width:100%;height:92px;display:block;background:'+(n.n?'var(--wall)':'#d9d2c2')+';border-radius:12px"></canvas><b style="font-size:14px">'+(n.n?q[0]:'？？？')+'</b><small style="display:block;font-size:12px">'+(n.n?(n.home?'うちの子':RLV(n.r))+'・'+TMP[q[2]][0]:AN[q[3]])+'</small></div>'}).join('')+'</div>';
  const y=$('st').textContent=='新宮おさんぽ手帳'?$('sb').scrollTop:0;sheet('新宮おさんぽ手帳',h);$('sb').scrollTop=techo.k==tT+tA?y:0;techo.k=tT+tA;$('cl').hidden=TWN()&&!(mode=='walk'&&(G.ph=='go'||G.ph=='find'));if(TWN())mode=='walk'&&$('sb').insertAdjacentHTML('afterbegin',glink(gmap(TW.A.name,...TW.A.px(rt(cur()).x,rt(cur()).z)),'いまいる所の本物の景色を見る（Googleマップ）')),$('sb').insertAdjacentHTML('beforeend','<button class="sub wide" id="hm">おうちに帰る</button>'),$('hm').onclick=goHome;
@@ -1685,9 +1687,8 @@ async function cloud(){try{const[db,user]=await Promise.all([claude.use('db'),cl
 if(window.claude?.use)cloud();
 setInterval(push,15000);
 const bye=()=>{if(S.cats.length&&mode!='title'){save();push()}};document.addEventListener('visibilitychange',()=>{if(document.hidden)bye()});addEventListener('pagehide',bye);
-window.claude?.hot?.snapshot?.(()=>{if(S.cats.length)save();return{}});
-try{navigator.storage?.persist?.()}catch(e){}
-if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.claude?.hot?.snapshot?.(()=>{if(S.cats.length)save();return{}});try{navigator.storage?.persist?.()}catch(e){}
+if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 $('load').hidden=true;
 }
 </script></body></html>

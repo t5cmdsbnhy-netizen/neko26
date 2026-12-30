@@ -244,4 +244,4 @@ const near=(A,u,v)=>{if(A.ojG){const n=Math.hypot(u-A.ojM[0],v-A.ojM[1])<(Fine.l
 /* 学校のフェンスを、この塀の所だけ置かない */
 const nofence=(x,y)=>WALL.some(([a,b])=>{const u=b[0]-a[0],v=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*u+(y-a[1])*v)/(u*u+v*v)));return Math.hypot(x-a[0]-u*t,y-a[1]-v*t)<1.4})||Math.hypot(x-G0[0],y-G0[1])<3.4;
 const house=(B,q,z,lo)=>{if(!H[q.sp])return false;B.r=rng(q.s*131+7);H[q.sp](B,q,q.H,lo);return true};
-return{PLAN,HT,SG,sg,car,CAR,fix,init,zone,build,block,noGrass,near,nofence,house,H,G0,d2,l2,ga,solid,of:h=>h.a0=='tazu'?fix('tazu',[{...h}]).find(q=>q.sp&&q.o&&H[q.sp]):null}})();
+return{P:{walls,base,gab,gwall,hipR,pipe,shut,visor,meter,post,lampB,rail,tub,bare,face},PLAN,HT,SG,sg,car,CAR,fix,init,zone,build,block,noGrass,near,nofence,house,H,G0,d2,l2,ga,solid,of:h=>h.sp&&h.sp.startsWith('sv')&&H[h.sp]?h:h.a0=='tazu'?fix('tazu',[{...h}]).find(q=>q.sp&&q.o&&H[q.sp]):null}})();
