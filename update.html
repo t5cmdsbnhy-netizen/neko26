@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>うちのねこ日和 更新</title><meta name="robots" content="noindex">
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f7c948;color:#33232a;font:700 18px/1.8 "Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;text-align:center;padding:24px;box-sizing:border-box}a{color:#12555a}</style></head>
+<body><p id="m">新しい版を取り込んでいます。<br>このままお待ちください。</p>
+<script>
+/* スマホに残った古い版のファイルだけを消して、新しい版を取り込む。猫のセーブ（localStorage）にはさわらない */
+(async()=>{
+  const m=document.getElementById('m');
+  try{
+    if('serviceWorker'in navigator){
+      for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope==new URL('./',location).href)await r.unregister();
+      for(const k of await caches.keys())if(k.startsWith('neko26-'))await caches.delete(k);
+      const r=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}),w=r.installing||r.waiting||r.active;
+      await new Promise((ok,ng)=>{const f=()=>{if(w.state=='activated')ok();else if(w.state=='redundant')ng(Error('取り込み失敗'))};w.addEventListener('statechange',f);f();setTimeout(()=>ng(Error('時間切れ')),120000)});
+    }
+    location.replace('./');
+  }catch(e){m.innerHTML='取り込めませんでした。電波のよい所で、<br><a href="update.html">もう一度ためす</a>'}
+})();
+</script></body></html>
